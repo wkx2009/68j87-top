@@ -62,5 +62,6 @@ export const tr: Translation = {
 	[Key.themeColorManual]: "Özel",
 	[Key.themeColorAutoHint]: "Renk geçerli duvar kağıdından alınır",
 
-	[Key.themeColorManualHint]: "Elle ayarlanıyor: duvar kağıdını değiştirmek temayı değiştirmez",
+	[Key.themeColorManualHint]:
+		"Elle ayarlanıyor: duvar kağıdını değiştirmek temayı değiştirmez",
 };

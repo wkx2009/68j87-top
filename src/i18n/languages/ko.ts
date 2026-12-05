@@ -49,9 +49,11 @@ export const ko: Translation = {
 	[Key.wallpaperRandom]: "새로 고침",
 	[Key.wallpaperSolidHint]: "테마 색상과 라이트·다크 모드를 따릅니다",
 	[Key.wallpaperNoneHint]: "흑백만, 라이트·다크 모드를 따릅니다",
-	[Key.wallpaperErrorUrl]: "잘못된 URL입니다 (http(s):// 또는 / 로 시작해야 합니다)",
+	[Key.wallpaperErrorUrl]:
+		"잘못된 URL입니다 (http(s):// 또는 / 로 시작해야 합니다)",
 	[Key.wallpaperErrorImage]: "이미지를 불러오지 못했습니다",
-	[Key.wallpaperErrorTooLarge]: "이미지가 너무 큽니다 (압축 후에도 한도를 초과)",
+	[Key.wallpaperErrorTooLarge]:
+		"이미지가 너무 큽니다 (압축 후에도 한도를 초과)",
 	[Key.wallpaperErrorNotImage]: "이미지 파일을 선택하세요",
 
 	[Key.wallpaperSave]: "배경 이미지 저장",
@@ -62,5 +64,6 @@ export const ko: Translation = {
 	[Key.themeColorManual]: "사용자 지정",
 	[Key.themeColorAutoHint]: "현재 배경에서 색상을 추출합니다",
 
-	[Key.themeColorManualHint]: "수동 조정 중입니다. 배경을 바꿔도 테마 색은 바뀌지 않습니다",
+	[Key.themeColorManualHint]:
+		"수동 조정 중입니다. 배경을 바꿔도 테마 색은 바뀌지 않습니다",
 };

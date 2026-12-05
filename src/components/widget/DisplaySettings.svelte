@@ -1,25 +1,25 @@
 <script lang="ts">
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import type { WallpaperMode } from "@/types/config";
 import Icon from "@iconify/svelte";
 import { getDefaultHue, getHue, setHue } from "@utils/setting-utils";
 import {
 	applyWallpaper,
 	fileToWallpaperDataUrl,
 	getCustomWallpaper,
+	getThemeColorMode,
 	getWallpaperMode,
 	randomizeWallpaper,
 	refreshDynamicHue,
 	saveCurrentWallpaper,
 	setCustomWallpaper,
 	setThemeColorMode,
-	getThemeColorMode,
+	setWallpaperMode,
 	THEME_HUE_EVENT,
 	type ThemeColorMode,
-	setWallpaperMode,
 } from "@utils/wallpaper-utils";
 import { onMount } from "svelte";
+import type { WallpaperMode } from "@/types/config";
 
 // 显式声明一个「不含索引签名」的空 props 类型。
 // 若让 Astro 自行推导，会得到 Record<string, never>（带索引签名），
@@ -49,11 +49,31 @@ let wrapper: HTMLDivElement | undefined = $state();
 let hideTimer: ReturnType<typeof setTimeout> | undefined;
 
 const wallpapers: { mode: WallpaperMode; icon: string; label: I18nKey }[] = [
-	{ mode: "anime", icon: "material-symbols:auto-awesome-outline", label: I18nKey.wallpaperAnime },
-	{ mode: "bing", icon: "material-symbols:window-outline", label: I18nKey.wallpaperBing },
-	{ mode: "solid", icon: "material-symbols:format-color-fill-outline", label: I18nKey.wallpaperSolid },
-	{ mode: "custom", icon: "material-symbols:image-outline", label: I18nKey.wallpaperCustom },
-	{ mode: "none", icon: "material-symbols:block-outline", label: I18nKey.wallpaperNone },
+	{
+		mode: "anime",
+		icon: "material-symbols:auto-awesome-outline",
+		label: I18nKey.wallpaperAnime,
+	},
+	{
+		mode: "bing",
+		icon: "material-symbols:window-outline",
+		label: I18nKey.wallpaperBing,
+	},
+	{
+		mode: "solid",
+		icon: "material-symbols:format-color-fill-outline",
+		label: I18nKey.wallpaperSolid,
+	},
+	{
+		mode: "custom",
+		icon: "material-symbols:image-outline",
+		label: I18nKey.wallpaperCustom,
+	},
+	{
+		mode: "none",
+		icon: "material-symbols:block-outline",
+		label: I18nKey.wallpaperNone,
+	},
 ];
 
 onMount(() => {

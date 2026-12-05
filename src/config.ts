@@ -15,7 +15,8 @@ export const siteConfig: SiteConfig = {
 		hue: 250,
 		fixed: false,
 	},
-	banner: {       //默认背景横幅，不建议和API背景系统同时打开
+	banner: {
+		//默认背景横幅，不建议和API背景系统同时打开
 		enable: false,
 		src: "/images/default-banner.webp",
 		position: "center",
@@ -47,10 +48,10 @@ export const siteConfig: SiteConfig = {
 	},
 	favicon: [
 		{
-			src: '/images/icon.png',
-			theme: 'light',
-			sizes: '32x32',
-		}
+			src: "/images/icon.png",
+			theme: "light",
+			sizes: "32x32",
+		},
 	],
 };
 

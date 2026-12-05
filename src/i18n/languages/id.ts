@@ -62,5 +62,6 @@ export const id: Translation = {
 	[Key.themeColorManual]: "Khusus",
 	[Key.themeColorAutoHint]: "Warna diambil dari wallpaper saat ini",
 
-	[Key.themeColorManualHint]: "Penyesuaian manual: ganti wallpaper tidak mengubah tema",
+	[Key.themeColorManualHint]:
+		"Penyesuaian manual: ganti wallpaper tidak mengubah tema",
 };

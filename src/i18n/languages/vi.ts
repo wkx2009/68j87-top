@@ -49,7 +49,8 @@ export const vi: Translation = {
 	[Key.wallpaperRandom]: "Đổi ảnh",
 	[Key.wallpaperSolidHint]: "Theo màu chủ đề và chế độ sáng/tối",
 	[Key.wallpaperNoneHint]: "Chỉ trắng đen, theo chế độ sáng/tối",
-	[Key.wallpaperErrorUrl]: "URL không hợp lệ — phải bắt đầu bằng http(s):// hoặc /",
+	[Key.wallpaperErrorUrl]:
+		"URL không hợp lệ — phải bắt đầu bằng http(s):// hoặc /",
 	[Key.wallpaperErrorImage]: "Không tải được hình ảnh",
 	[Key.wallpaperErrorTooLarge]: "Hình ảnh quá lớn kể cả sau khi nén",
 	[Key.wallpaperErrorNotImage]: "Vui lòng chọn tệp hình ảnh",
@@ -62,5 +63,6 @@ export const vi: Translation = {
 	[Key.themeColorManual]: "Tuỳ chỉnh",
 	[Key.themeColorAutoHint]: "Màu được trích từ hình nền hiện tại",
 
-	[Key.themeColorManualHint]: "Đang chỉnh thủ công, đổi hình nền sẽ không đổi màu chủ đề",
+	[Key.themeColorManualHint]:
+		"Đang chỉnh thủ công, đổi hình nền sẽ không đổi màu chủ đề",
 };

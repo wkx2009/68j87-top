@@ -1,6 +1,6 @@
+import { setHue } from "@utils/setting-utils";
 import { siteConfig } from "@/config";
 import type { WallpaperMode } from "@/types/config";
-import { setHue } from "@utils/setting-utils";
 
 const MODE_KEY = "wallpaper-mode";
 const CUSTOM_KEY = "wallpaper-custom";
@@ -36,8 +36,7 @@ export function getCurrentWallpaperSrc(): string | null {
 
 export function isWallpaperMode(value: unknown): value is WallpaperMode {
 	return (
-		typeof value === "string" &&
-		(WALLPAPER_MODES as string[]).includes(value)
+		typeof value === "string" && (WALLPAPER_MODES as string[]).includes(value)
 	);
 }
 
@@ -46,9 +45,7 @@ export function getWallpaperMode(): WallpaperMode {
 		return siteConfig.apibanner.defaultMode;
 	}
 	const stored = localStorage.getItem(MODE_KEY);
-	return isWallpaperMode(stored)
-		? stored
-		: siteConfig.apibanner.defaultMode;
+	return isWallpaperMode(stored) ? stored : siteConfig.apibanner.defaultMode;
 }
 
 export function setWallpaperMode(mode: WallpaperMode): void {
@@ -200,7 +197,8 @@ export function applyWallpaper(options?: { randomize?: boolean }): void {
 		return;
 	}
 
-	const { enable, defaultSrc, animeApiList, bingApiList } = siteConfig.apibanner;
+	const { enable, defaultSrc, animeApiList, bingApiList } =
+		siteConfig.apibanner;
 	const randomize = options?.randomize ?? false;
 	const bust = (list: string[]): string[] =>
 		randomize ? list.map(withCacheBuster) : list;
@@ -467,7 +465,9 @@ async function applyDynamicHue(blob: Blob): Promise<void> {
 		return;
 	}
 	setHue(hue);
-	window.dispatchEvent(new CustomEvent<number>(THEME_HUE_EVENT, { detail: hue }));
+	window.dispatchEvent(
+		new CustomEvent<number>(THEME_HUE_EVENT, { detail: hue }),
+	);
 }
 
 /** 切回「动态」时，用当前壁纸重新算一次色相，不必重新下载壁纸 */
@@ -476,7 +476,6 @@ export async function refreshDynamicHue(): Promise<void> {
 		await applyDynamicHue(currentWallpaperBlob);
 	}
 }
-
 
 function loadImage(src: string): Promise<HTMLImageElement> {
 	return new Promise((resolve, reject) => {

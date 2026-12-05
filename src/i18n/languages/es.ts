@@ -51,16 +51,19 @@ export const es: Translation = {
 	[Key.wallpaperNoneHint]: "Solo blanco y negro, sigue el modo claro/oscuro",
 	[Key.wallpaperErrorUrl]: "URL no válida: debe empezar por http(s):// o /",
 	[Key.wallpaperErrorImage]: "No se pudo cargar la imagen",
-	[Key.wallpaperErrorTooLarge]: "La imagen es demasiado grande incluso comprimida",
+	[Key.wallpaperErrorTooLarge]:
+		"La imagen es demasiado grande incluso comprimida",
 	[Key.wallpaperErrorNotImage]: "Elige un archivo de imagen",
 
 	[Key.wallpaperSave]: "Guardar fondo",
-	[Key.wallpaperSaveOpened]: "Abierto en una pestaña nueva: clic derecho para guardar",
+	[Key.wallpaperSaveOpened]:
+		"Abierto en una pestaña nueva: clic derecho para guardar",
 	[Key.wallpaperSaveFailed]: "No se pudo guardar directamente",
 
 	[Key.themeColorAuto]: "Dinámico",
 	[Key.themeColorManual]: "Personalizado",
 	[Key.themeColorAutoHint]: "Color extraído del fondo actual",
 
-	[Key.themeColorManualHint]: "Ajuste manual: cambiar el fondo no cambia el tema",
+	[Key.themeColorManualHint]:
+		"Ajuste manual: cambiar el fondo no cambia el tema",
 };

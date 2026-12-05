@@ -62,5 +62,6 @@ export const en: Translation = {
 	[Key.themeColorManual]: "Custom",
 	[Key.themeColorAutoHint]: "Color picked from the current wallpaper",
 
-	[Key.themeColorManualHint]: "Manual — changing the wallpaper won't change the theme",
+	[Key.themeColorManualHint]:
+		"Manual — changing the wallpaper won't change the theme",
 };
