@@ -65,16 +65,14 @@
   background-color: rgba(30, 30, 30, 0.65) !important;
 }
 /* ========================
-   4. 导航栏（保持清晰）
+   4. 导航栏
+   外层容器保持透明：背景与圆角全部交给内部的 .card-base。
+   以前这里有一层不透明的白色背景，而外层没有圆角，
+   于是四个角会从卡片圆角外侧露出直角，看起来像"两层边框"。
 ======================== */
 @layer components {
   #navbar-wrapper {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-  }
-
-  .dark #navbar-wrapper {
-    background: rgba(20, 20, 20, 0.9);
+    background: transparent;
   }
 }
 }

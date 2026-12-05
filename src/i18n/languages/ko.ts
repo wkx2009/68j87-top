@@ -53,4 +53,14 @@ export const ko: Translation = {
 	[Key.wallpaperErrorImage]: "이미지를 불러오지 못했습니다",
 	[Key.wallpaperErrorTooLarge]: "이미지가 너무 큽니다 (압축 후에도 한도를 초과)",
 	[Key.wallpaperErrorNotImage]: "이미지 파일을 선택하세요",
+
+	[Key.wallpaperSave]: "배경 이미지 저장",
+	[Key.wallpaperSaveOpened]: "새 탭에서 열렸습니다. 우클릭으로 저장하세요",
+	[Key.wallpaperSaveFailed]: "직접 저장할 수 없습니다. 우클릭으로 저장하세요",
+
+	[Key.themeColorAuto]: "자동",
+	[Key.themeColorManual]: "사용자 지정",
+	[Key.themeColorAutoHint]: "현재 배경에서 색상을 추출합니다",
+
+	[Key.themeColorManualHint]: "수동 조정 중입니다. 배경을 바꿔도 테마 색은 바뀌지 않습니다",
 };

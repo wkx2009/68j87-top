@@ -53,4 +53,14 @@ export const en: Translation = {
 	[Key.wallpaperErrorImage]: "Failed to load the image, try another one",
 	[Key.wallpaperErrorTooLarge]: "Image is too large even after compression",
 	[Key.wallpaperErrorNotImage]: "Please choose an image file",
+
+	[Key.wallpaperSave]: "Save wallpaper",
+	[Key.wallpaperSaveOpened]: "Opened in a new tab — right-click to save",
+	[Key.wallpaperSaveFailed]: "Could not save directly, try right-click",
+
+	[Key.themeColorAuto]: "Dynamic",
+	[Key.themeColorManual]: "Custom",
+	[Key.themeColorAutoHint]: "Color picked from the current wallpaper",
+
+	[Key.themeColorManualHint]: "Manual — changing the wallpaper won't change the theme",
 };

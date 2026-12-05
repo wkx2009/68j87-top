@@ -35,8 +35,10 @@ export const siteConfig: SiteConfig = {
 		animeApiList: ["https://api.yppp.net/api.php"],
 		// 微软必应壁纸 API（按顺序尝试，全部失败回退 defaultSrc）
 		bingApiList: [
+			// 每一跳都带 CORS 头，可以取到图片字节 → 动态取色 / 精确保存都可用
+			"https://bing.biturl.top/?resolution=1920&format=image&index=0&mkt=zh-CN",
+			// 兜底：该接口的重定向没有 CORS 头，只能当图片显示（无法取色 / 精确保存）
 			"https://api.xsot.cn/bing?jump=true",
-			"https://bing.img.run/rand.php",
 		],
 	},
 	toc: {

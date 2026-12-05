@@ -53,4 +53,14 @@ export const vi: Translation = {
 	[Key.wallpaperErrorImage]: "Không tải được hình ảnh",
 	[Key.wallpaperErrorTooLarge]: "Hình ảnh quá lớn kể cả sau khi nén",
 	[Key.wallpaperErrorNotImage]: "Vui lòng chọn tệp hình ảnh",
+
+	[Key.wallpaperSave]: "Lưu hình nền",
+	[Key.wallpaperSaveOpened]: "Đã mở trong tab mới, nhấp chuột phải để lưu",
+	[Key.wallpaperSaveFailed]: "Không thể lưu trực tiếp",
+
+	[Key.themeColorAuto]: "Tự động",
+	[Key.themeColorManual]: "Tuỳ chỉnh",
+	[Key.themeColorAutoHint]: "Màu được trích từ hình nền hiện tại",
+
+	[Key.themeColorManualHint]: "Đang chỉnh thủ công, đổi hình nền sẽ không đổi màu chủ đề",
 };

@@ -10,7 +10,13 @@ import {
 	getCustomWallpaper,
 	getWallpaperMode,
 	randomizeWallpaper,
+	refreshDynamicHue,
+	saveCurrentWallpaper,
 	setCustomWallpaper,
+	setThemeColorMode,
+	getThemeColorMode,
+	THEME_HUE_EVENT,
+	type ThemeColorMode,
 	setWallpaperMode,
 } from "@utils/wallpaper-utils";
 import { onMount } from "svelte";
@@ -32,6 +38,9 @@ let customSrc = $state("");
 let customInput = $state("");
 let busy = $state(false);
 let error = $state("");
+let saving = $state(false);
+let saveHint = $state("");
+let colorMode = $state<ThemeColorMode>("auto");
 
 let open = $state(false);
 let pinned = $state(false);
@@ -48,9 +57,16 @@ const wallpapers: { mode: WallpaperMode; icon: string; label: I18nKey }[] = [
 
 onMount(() => {
 	mode = getWallpaperMode();
+	colorMode = getThemeColorMode();
 	customSrc = getCustomWallpaper();
 	// 存的是链接时才回填输入框，data URL 太长不用回填
 	customInput = /^(https?:)?\/\//i.test(customSrc) ? customSrc : "";
+
+	// 壁纸换图后若为动态配色，utils 会算出新色相并广播，这里同步到滑条
+	const onHue = (event: Event) => {
+		hue = (event as CustomEvent<number>).detail;
+	};
+	window.addEventListener(THEME_HUE_EVENT, onHue);
 
 	const onPointerDown = (event: PointerEvent) => {
 		if (wrapper && !wrapper.contains(event.target as Node)) {
@@ -68,9 +84,27 @@ onMount(() => {
 	return () => {
 		document.removeEventListener("pointerdown", onPointerDown);
 		document.removeEventListener("keydown", onKeyDown);
+		window.removeEventListener(THEME_HUE_EVENT, onHue);
 		clearHide();
 	};
 });
+
+function selectColorMode(next: ThemeColorMode) {
+	colorMode = next;
+	setThemeColorMode(next);
+	if (next === "auto") {
+		// 用当前壁纸重新取色，不重新下载
+		void refreshDynamicHue();
+	}
+}
+
+/** 手动拖动滑条即视为切到自定义模式 */
+function onHueInput() {
+	if (colorMode === "auto") {
+		colorMode = "manual";
+		setThemeColorMode("manual");
+	}
+}
 
 function clearHide() {
 	if (hideTimer) {
@@ -126,7 +160,23 @@ function selectMode(next: WallpaperMode) {
 
 function shuffle() {
 	error = "";
+	saveHint = "";
 	randomizeWallpaper();
+}
+
+async function saveWallpaper() {
+	saving = true;
+	saveHint = "";
+	try {
+		const result = await saveCurrentWallpaper();
+		if (result === "opened") {
+			saveHint = i18n(I18nKey.wallpaperSaveOpened);
+		}
+	} catch {
+		saveHint = i18n(I18nKey.wallpaperSaveFailed);
+	} finally {
+		saving = false;
+	}
 }
 
 function applyCustom() {
@@ -211,10 +261,36 @@ async function onFileChange(event: Event) {
                         </div>
                     </div>
                 </div>
-                <div class="w-full h-6 px-1 bg-[oklch(0.80_0.10_0)] dark:bg-[oklch(0.70_0.10_0)] rounded select-none">
-                    <input aria-label={i18n(I18nKey.themeColor)} type="range" min="0" max="360" bind:value={hue}
-                           class="slider" id="colorSlider" step="5" style="width: 100%">
+                <div class="grid grid-cols-2 gap-2 mb-3">
+                    <button aria-label={i18n(I18nKey.themeColorAuto)} title={i18n(I18nKey.themeColorAuto)}
+                            class="btn-plain scale-animation rounded-lg h-9 px-2 gap-2 text-sm font-medium active:scale-95"
+                            class:current-theme-btn={colorMode === "auto"}
+                            onclick={() => selectColorMode("auto")}>
+                        <Icon icon="material-symbols:auto-awesome-outline" class="text-[1.05rem] shrink-0"></Icon>
+                        <span class="truncate">{i18n(I18nKey.themeColorAuto)}</span>
+                    </button>
+                    <button aria-label={i18n(I18nKey.themeColorManual)} title={i18n(I18nKey.themeColorManual)}
+                            class="btn-plain scale-animation rounded-lg h-9 px-2 gap-2 text-sm font-medium active:scale-95"
+                            class:current-theme-btn={colorMode === "manual"}
+                            onclick={() => selectColorMode("manual")}>
+                        <Icon icon="material-symbols:tune" class="text-[1.05rem] shrink-0"></Icon>
+                        <span class="truncate">{i18n(I18nKey.themeColorManual)}</span>
+                    </button>
                 </div>
+                <div class="w-full h-6 px-1 bg-[oklch(0.80_0.10_0)] dark:bg-[oklch(0.70_0.10_0)] rounded select-none"
+                     class:opacity-50={colorMode === "auto"}>
+                    <input aria-label={i18n(I18nKey.themeColor)} type="range" min="0" max="360" bind:value={hue}
+                           class="slider" id="colorSlider" step="5" style="width: 100%" oninput={onHueInput}>
+                </div>
+                {#if colorMode === "auto"}
+                    <p class="mt-2 text-xs leading-relaxed text-black/45 dark:text-white/45">
+                        {i18n(I18nKey.themeColorAutoHint)}
+                    </p>
+                {:else}
+                    <p class="mt-2 text-xs leading-relaxed text-black/45 dark:text-white/45">
+                        {i18n(I18nKey.themeColorManualHint)}
+                    </p>
+                {/if}
 
                 <!-- 背景壁纸 -->
                 <div class="mt-5 pt-4 border-t border-[var(--line-color)]">
@@ -225,14 +301,26 @@ async function onFileChange(event: Event) {
                         >
                             {i18n(I18nKey.wallpaper)}
                         </div>
-                        {#if mode === "anime" || mode === "bing"}
-                            <button aria-label={i18n(I18nKey.wallpaperRandom)} title={i18n(I18nKey.wallpaperRandom)}
-                                    class="btn-regular w-7 h-7 rounded-md active:scale-90 will-change-transform" onclick={shuffle}>
-                                <div class="text-[var(--btn-content)]">
-                                    <Icon icon="fa6-solid:shuffle" class="text-[0.875rem]"></Icon>
-                                </div>
-                            </button>
-                        {/if}
+                        <div class="flex gap-1 items-center">
+                            {#if mode !== "solid" && mode !== "none"}
+                                <button aria-label={i18n(I18nKey.wallpaperSave)} title={i18n(I18nKey.wallpaperSave)}
+                                        class="btn-regular w-7 h-7 rounded-md active:scale-90 will-change-transform"
+                                        class:opacity-60={saving} class:pointer-events-none={saving}
+                                        onclick={saveWallpaper}>
+                                    <div class="text-[var(--btn-content)]">
+                                        <Icon icon="material-symbols:download-outline" class="text-[0.875rem]"></Icon>
+                                    </div>
+                                </button>
+                            {/if}
+                            {#if mode === "anime" || mode === "bing"}
+                                <button aria-label={i18n(I18nKey.wallpaperRandom)} title={i18n(I18nKey.wallpaperRandom)}
+                                        class="btn-regular w-7 h-7 rounded-md active:scale-90 will-change-transform" onclick={shuffle}>
+                                    <div class="text-[var(--btn-content)]">
+                                        <Icon icon="fa6-solid:shuffle" class="text-[0.875rem]"></Icon>
+                                    </div>
+                                </button>
+                            {/if}
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">
@@ -247,6 +335,10 @@ async function onFileChange(event: Event) {
                             </button>
                         {/each}
                     </div>
+
+                    {#if saveHint}
+                        <p class="mt-2 text-xs leading-relaxed text-black/45 dark:text-white/45">{saveHint}</p>
+                    {/if}
 
                     {#if mode === "solid"}
                         <p class="mt-3 text-xs leading-relaxed text-black/45 dark:text-white/45">

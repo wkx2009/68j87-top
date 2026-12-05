@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config";
 import type { WallpaperMode } from "@/types/config";
+import { setHue } from "@utils/setting-utils";
 
 const MODE_KEY = "wallpaper-mode";
 const CUSTOM_KEY = "wallpaper-custom";
@@ -22,6 +23,16 @@ export const WALLPAPER_MODES: WallpaperMode[] = [
 
 /** 每次应用壁纸自增，用于丢弃过期的异步加载结果 */
 let applyToken = 0;
+
+/** 当前真正显示在页面上的壁纸地址（用于「保存壁纸」） */
+let currentWallpaperSrc: string | null = null;
+
+/** 当前壁纸的原始字节；有它才能「保存同一张」并支持动态取色 */
+let currentWallpaperBlob: Blob | null = null;
+
+export function getCurrentWallpaperSrc(): string | null {
+	return currentWallpaperSrc;
+}
 
 export function isWallpaperMode(value: unknown): value is WallpaperMode {
 	return (
@@ -70,41 +81,103 @@ function withCacheBuster(url: string): string {
 function applyCoverStyle(bg: HTMLElement): void {
 	bg.style.backgroundSize = "cover";
 	bg.style.backgroundPosition = "center";
-	bg.style.backgroundAttachment = "fixed";
 	bg.style.backgroundRepeat = "no-repeat";
+	// 注意：不要设置 background-attachment: fixed。
+	// 这个元素本身已经是 position: fixed，再加 fixed attachment 会让 Chromium
+	// 在 backdrop-filter 模糊层边缘产生一条发亮的渲染接缝。
 }
 
-function loadFirstAvailable(
+/**
+ * 依次尝试候选地址，第一个能用的就应用上去。
+ *
+ * 优先走 fetch → Blob → objectURL：
+ *  - 这样「保存壁纸」下载的就是当前这一张，而不是再次请求接口拿到的新随机图；
+ *  - 也让 canvas 可以读取像素，从而支持「动态取色」。
+ * 拿不到 Blob（接口没开 CORS）时，退回到 <img> 预加载，此时无法精确保存。
+ */
+async function loadFirstAvailable(
 	bg: HTMLElement,
 	sources: string[],
 	fallback: string,
 	token: number,
-): void {
-	let index = 0;
-
-	const tryNext = (): void => {
+): Promise<void> {
+	for (const src of sources) {
 		if (token !== applyToken) {
 			return;
 		}
-		if (index >= sources.length) {
-			bg.style.backgroundImage = `url("${fallback}")`;
+
+		const blob = await fetchAsImageBlob(src);
+		if (blob) {
+			const objectUrl = URL.createObjectURL(blob);
+			try {
+				await loadImage(objectUrl);
+			} catch {
+				URL.revokeObjectURL(objectUrl);
+				continue;
+			}
+			if (token !== applyToken) {
+				URL.revokeObjectURL(objectUrl);
+				return;
+			}
+			bg.style.backgroundImage = `url("${objectUrl}")`;
+			currentWallpaperSrc = objectUrl;
+			currentWallpaperBlob = blob;
+			void applyDynamicHue(blob);
 			return;
 		}
 
-		const src = sources[index++];
+		// CORS 受限：退回普通预加载，能显示但不能精确保存 / 取色
+		const ok = await preload(src);
+		if (!ok) {
+			continue;
+		}
+		if (token !== applyToken) {
+			return;
+		}
+		bg.style.backgroundImage = `url("${src}")`;
+		currentWallpaperSrc = src;
+		currentWallpaperBlob = null;
+		return;
+	}
+
+	// 全部失败 → 本地兜底图（同源，通常会走 Blob 分支）
+	const fallbackBlob = await fetchAsImageBlob(fallback);
+	if (token !== applyToken) {
+		return;
+	}
+	if (fallbackBlob) {
+		const objectUrl = URL.createObjectURL(fallbackBlob);
+		bg.style.backgroundImage = `url("${objectUrl}")`;
+		currentWallpaperSrc = objectUrl;
+		currentWallpaperBlob = fallbackBlob;
+		void applyDynamicHue(fallbackBlob);
+		return;
+	}
+	bg.style.backgroundImage = `url("${fallback}")`;
+	currentWallpaperSrc = fallback;
+	currentWallpaperBlob = null;
+}
+
+function preload(src: string): Promise<boolean> {
+	return new Promise((resolve) => {
 		const img = new Image();
-
-		img.onload = (): void => {
-			if (token !== applyToken) {
-				return;
-			}
-			bg.style.backgroundImage = `url("${src}")`;
-		};
-		img.onerror = tryNext;
+		img.onload = () => resolve(true);
+		img.onerror = () => resolve(false);
 		img.src = src;
-	};
+	});
+}
 
-	tryNext();
+async function fetchAsImageBlob(src: string): Promise<Blob | null> {
+	try {
+		const response = await fetch(src, { mode: "cors", credentials: "omit" });
+		if (!response.ok) {
+			return null;
+		}
+		const blob = await response.blob();
+		return blob.type.startsWith("image/") ? blob : null;
+	} catch {
+		return null;
+	}
 }
 
 /**
@@ -135,6 +208,8 @@ export function applyWallpaper(options?: { randomize?: boolean }): void {
 	// 每次切换先清空上一次的图片，避免旧壁纸残留
 	bg.style.backgroundImage = "none";
 	bg.style.backgroundColor = "transparent";
+	currentWallpaperSrc = null;
+	currentWallpaperBlob = null;
 
 	if (mode === "solid" || mode === "none") {
 		return;
@@ -162,6 +237,246 @@ export function applyWallpaper(options?: { randomize?: boolean }): void {
 export function randomizeWallpaper(): void {
 	applyWallpaper({ randomize: true });
 }
+
+export type WallpaperSaveResult = "downloaded" | "opened";
+
+function guessExtension(src: string): string {
+	if (src.startsWith("data:image/")) {
+		const match = /^data:image\/([a-z0-9+.-]+)/i.exec(src);
+		if (match) {
+			return match[1].toLowerCase() === "jpeg" ? "jpg" : match[1].toLowerCase();
+		}
+	}
+	const clean = src.split("?")[0].split("#")[0];
+	const ext = clean.slice(clean.lastIndexOf(".") + 1).toLowerCase();
+	return ["jpg", "jpeg", "png", "webp", "gif", "avif"].includes(ext)
+		? ext === "jpeg"
+			? "jpg"
+			: ext
+		: "jpg";
+}
+
+function triggerDownload(href: string, filename: string): void {
+	const link = document.createElement("a");
+	link.href = href;
+	link.download = filename;
+	link.rel = "noopener";
+	link.style.display = "none";
+	document.body.appendChild(link);
+	link.click();
+	link.remove();
+}
+
+function extensionFor(blob: Blob | null, src: string): string {
+	if (blob) {
+		const sub = blob.type.split("/")[1];
+		if (sub) {
+			return sub === "jpeg" ? "jpg" : sub;
+		}
+	}
+	return guessExtension(src);
+}
+
+/**
+ * 保存当前显示的壁纸。
+ * 加载时已经抓到了 Blob，所以保存下来的就是页面上这一张。
+ * 只有在 Blob 缺失（接口不允许跨域读取）时才退回重新请求，再不行就新标签页打开。
+ */
+export async function saveCurrentWallpaper(): Promise<WallpaperSaveResult> {
+	const src = currentWallpaperSrc;
+	if (!src) {
+		throw new Error("WALLPAPER_ERROR_NONE");
+	}
+
+	const stamp = new Date().toISOString().slice(0, 10);
+	const filename = `wallpaper-${stamp}.${extensionFor(currentWallpaperBlob, src)}`;
+
+	if (currentWallpaperBlob) {
+		const objectUrl = URL.createObjectURL(currentWallpaperBlob);
+		triggerDownload(objectUrl, filename);
+		setTimeout(() => URL.revokeObjectURL(objectUrl), 10_000);
+		return "downloaded";
+	}
+
+	if (src.startsWith("data:")) {
+		triggerDownload(src, filename);
+		return "downloaded";
+	}
+
+	try {
+		const response = await fetch(src, { mode: "cors", credentials: "omit" });
+		if (!response.ok) {
+			throw new Error(`HTTP ${response.status}`);
+		}
+		const blob = await response.blob();
+		const objectUrl = URL.createObjectURL(blob);
+		triggerDownload(objectUrl, filename);
+		setTimeout(() => URL.revokeObjectURL(objectUrl), 10_000);
+		return "downloaded";
+	} catch {
+		window.open(src, "_blank", "noopener,noreferrer");
+		return "opened";
+	}
+}
+
+/* ------------------------------------------------------------------
+ * 动态配色（近似 Material You）：
+ * 从壁纸里取一个主色相，替换全站的 --hue。
+ * 因为主题体系的彩度/明度是固定的，这里只需要给出 hue。
+ * ------------------------------------------------------------------ */
+
+export type ThemeColorMode = "auto" | "manual";
+export const THEME_HUE_EVENT = "wallpaper:hue";
+
+const COLOR_MODE_KEY = "theme-color-mode";
+
+export function getThemeColorMode(): ThemeColorMode {
+	if (typeof localStorage === "undefined") {
+		return "auto";
+	}
+	return localStorage.getItem(COLOR_MODE_KEY) === "manual" ? "manual" : "auto";
+}
+
+export function setThemeColorMode(mode: ThemeColorMode): void {
+	localStorage.setItem(COLOR_MODE_KEY, mode);
+}
+
+async function extractHue(blob: Blob): Promise<number | null> {
+	const objectUrl = URL.createObjectURL(blob);
+	try {
+		const img = await loadImage(objectUrl);
+		const size = 48;
+		const canvas = document.createElement("canvas");
+		canvas.width = size;
+		canvas.height = size;
+		const ctx = canvas.getContext("2d", { willReadFrequently: true });
+		if (!ctx) {
+			return null;
+		}
+		ctx.drawImage(img, 0, 0, size, size);
+
+		const { data } = ctx.getImageData(0, 0, size, size);
+
+		// 按 15° 分 24 个色相桶，用饱和度加权投票：
+		// 直接取 RGB 平均值会被大面积背景稀释成灰，这样能挑出真正显眼的那一片颜色。
+		const BINS = 24;
+		const weight = new Float64Array(BINS);
+		const sinSum = new Float64Array(BINS);
+		const cosSum = new Float64Array(BINS);
+		let totalWeight = 0;
+
+		for (let i = 0; i < data.length; i += 4) {
+			if (data[i + 3] < 128) {
+				continue;
+			}
+			const { hue, saturation, lightness } = rgbToHsl(
+				data[i],
+				data[i + 1],
+				data[i + 2],
+			);
+			// 跳过近黑、近白、以及几乎无色的像素
+			if (saturation < 0.18 || lightness < 0.08 || lightness > 0.96) {
+				continue;
+			}
+			const bin = Math.floor(hue / 15) % BINS;
+			const radians = (hue * Math.PI) / 180;
+			weight[bin] += saturation;
+			sinSum[bin] += saturation * Math.sin(radians);
+			cosSum[bin] += saturation * Math.cos(radians);
+			totalWeight += saturation;
+		}
+
+		// 整张图几乎没有彩色 → 不强行取色，保持原样
+		if (totalWeight < data.length / 4 / 40) {
+			return null;
+		}
+
+		let best = 0;
+		for (let i = 1; i < BINS; i++) {
+			if (weight[i] > weight[best]) {
+				best = i;
+			}
+		}
+
+		// 取主色桶及其左右邻居做加权圆周平均，避免 0°/360° 附近抖动
+		let w = 0;
+		let s = 0;
+		let c = 0;
+		for (const bin of [best - 1, best, best + 1]) {
+			const idx = (bin + BINS) % BINS;
+			w += weight[idx];
+			s += sinSum[idx];
+			c += cosSum[idx];
+		}
+		if (w <= 0) {
+			return null;
+		}
+
+		let hue = (Math.atan2(s, c) * 180) / Math.PI;
+		if (hue < 0) {
+			hue += 360;
+		}
+		return Math.round(hue) % 360;
+	} catch {
+		return null;
+	} finally {
+		URL.revokeObjectURL(objectUrl);
+	}
+}
+
+/** RGB(0-255) → HSL，供取色使用 */
+function rgbToHsl(
+	r255: number,
+	g255: number,
+	b255: number,
+): { hue: number; saturation: number; lightness: number } {
+	const r = r255 / 255;
+	const g = g255 / 255;
+	const b = b255 / 255;
+	const max = Math.max(r, g, b);
+	const min = Math.min(r, g, b);
+	const delta = max - min;
+	const lightness = (max + min) / 2;
+
+	if (delta === 0) {
+		return { hue: 0, saturation: 0, lightness };
+	}
+
+	const saturation = delta / (1 - Math.abs(2 * lightness - 1));
+	let hue: number;
+	if (max === r) {
+		hue = ((g - b) / delta) % 6;
+	} else if (max === g) {
+		hue = (b - r) / delta + 2;
+	} else {
+		hue = (r - g) / delta + 4;
+	}
+	hue *= 60;
+	if (hue < 0) {
+		hue += 360;
+	}
+	return { hue, saturation, lightness };
+}
+
+async function applyDynamicHue(blob: Blob): Promise<void> {
+	if (typeof window === "undefined" || getThemeColorMode() !== "auto") {
+		return;
+	}
+	const hue = await extractHue(blob);
+	if (hue === null) {
+		return;
+	}
+	setHue(hue);
+	window.dispatchEvent(new CustomEvent<number>(THEME_HUE_EVENT, { detail: hue }));
+}
+
+/** 切回「动态」时，用当前壁纸重新算一次色相，不必重新下载壁纸 */
+export async function refreshDynamicHue(): Promise<void> {
+	if (currentWallpaperBlob) {
+		await applyDynamicHue(currentWallpaperBlob);
+	}
+}
+
 
 function loadImage(src: string): Promise<HTMLImageElement> {
 	return new Promise((resolve, reject) => {
@@ -218,4 +533,20 @@ export async function fileToWallpaperDataUrl(file: File): Promise<string> {
 		throw new Error("WALLPAPER_ERROR_TOO_LARGE");
 	}
 	return dataUrl;
+}
+
+/**
+ * 调试入口：在浏览器控制台执行 `__wallpaperDebug()` 查看壁纸与配色状态。
+ * 排查「动态取色好像没生效」时，先看 themeColorMode 是不是 manual。
+ */
+if (typeof window !== "undefined") {
+	(window as unknown as Record<string, unknown>).__wallpaperDebug = () => ({
+		wallpaperMode: getWallpaperMode(),
+		themeColorMode: getThemeColorMode(),
+		hasWallpaperBlob: Boolean(currentWallpaperBlob),
+		wallpaperSrc: currentWallpaperSrc
+			? `${currentWallpaperSrc.slice(0, 64)}…`
+			: null,
+		currentHue: document.documentElement.style.getPropertyValue("--hue"),
+	});
 }

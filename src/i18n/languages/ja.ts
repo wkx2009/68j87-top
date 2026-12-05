@@ -53,4 +53,14 @@ export const ja: Translation = {
 	[Key.wallpaperErrorImage]: "画像を読み込めませんでした",
 	[Key.wallpaperErrorTooLarge]: "画像が大きすぎます（圧縮後も上限を超えています）",
 	[Key.wallpaperErrorNotImage]: "画像ファイルを選択してください",
+
+	[Key.wallpaperSave]: "壁紙を保存",
+	[Key.wallpaperSaveOpened]: "新しいタブで開きました。右クリックで保存してください",
+	[Key.wallpaperSaveFailed]: "直接保存できませんでした。右クリックで保存してください",
+
+	[Key.themeColorAuto]: "自動",
+	[Key.themeColorManual]: "カスタム",
+	[Key.themeColorAutoHint]: "現在の壁紙から色を抽出します",
+
+	[Key.themeColorManualHint]: "手動調整中。壁紙を変えてもテーマ色は変わりません",
 };

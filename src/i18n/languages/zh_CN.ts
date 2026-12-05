@@ -53,4 +53,14 @@ export const zh_CN: Translation = {
 	[Key.wallpaperErrorImage]: "图片加载失败，换一张试试",
 	[Key.wallpaperErrorTooLarge]: "图片太大，压缩后仍超出存储上限",
 	[Key.wallpaperErrorNotImage]: "请选择图片文件",
+
+	[Key.wallpaperSave]: "保存壁纸",
+	[Key.wallpaperSaveOpened]: "已在新标签页打开，右键即可保存",
+	[Key.wallpaperSaveFailed]: "无法直接保存，请右键图片另存为",
+
+	[Key.themeColorAuto]: "动态",
+	[Key.themeColorManual]: "自定义",
+	[Key.themeColorAutoHint]: "主题色从当前壁纸中提取",
+
+	[Key.themeColorManualHint]: "手动调节中，更换壁纸不会改变主题色",
 };

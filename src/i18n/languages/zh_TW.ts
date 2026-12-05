@@ -53,4 +53,14 @@ export const zh_TW: Translation = {
 	[Key.wallpaperErrorImage]: "圖片載入失敗，換一張試試",
 	[Key.wallpaperErrorTooLarge]: "圖片太大，壓縮後仍超出儲存上限",
 	[Key.wallpaperErrorNotImage]: "請選擇圖片檔案",
+
+	[Key.wallpaperSave]: "儲存壁紙",
+	[Key.wallpaperSaveOpened]: "已在新分頁開啟，右鍵即可儲存",
+	[Key.wallpaperSaveFailed]: "無法直接儲存，請右鍵另存圖片",
+
+	[Key.themeColorAuto]: "動態",
+	[Key.themeColorManual]: "自訂",
+	[Key.themeColorAutoHint]: "主題色從目前壁紙擷取",
+
+	[Key.themeColorManualHint]: "手動調整中，更換壁紙不會改變主題色",
 };

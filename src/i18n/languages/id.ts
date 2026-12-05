@@ -53,4 +53,14 @@ export const id: Translation = {
 	[Key.wallpaperErrorImage]: "Gagal memuat gambar",
 	[Key.wallpaperErrorTooLarge]: "Gambar terlalu besar meski sudah dikompres",
 	[Key.wallpaperErrorNotImage]: "Pilih berkas gambar",
+
+	[Key.wallpaperSave]: "Simpan wallpaper",
+	[Key.wallpaperSaveOpened]: "Dibuka di tab baru, klik kanan untuk menyimpan",
+	[Key.wallpaperSaveFailed]: "Tidak dapat menyimpan langsung",
+
+	[Key.themeColorAuto]: "Otomatis",
+	[Key.themeColorManual]: "Khusus",
+	[Key.themeColorAutoHint]: "Warna diambil dari wallpaper saat ini",
+
+	[Key.themeColorManualHint]: "Penyesuaian manual: ganti wallpaper tidak mengubah tema",
 };

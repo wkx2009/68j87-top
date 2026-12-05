@@ -22,6 +22,10 @@ enum I18nKey {
 	postsCount = "postsCount",
 
 	themeColor = "themeColor",
+	themeColorAuto = "themeColorAuto",
+	themeColorManual = "themeColorManual",
+	themeColorAutoHint = "themeColorAutoHint",
+	themeColorManualHint = "themeColorManualHint",
 
 	wallpaper = "wallpaper",
 	wallpaperAnime = "wallpaperAnime",
@@ -33,6 +37,9 @@ enum I18nKey {
 	wallpaperUpload = "wallpaperUpload",
 	wallpaperApply = "wallpaperApply",
 	wallpaperRandom = "wallpaperRandom",
+	wallpaperSave = "wallpaperSave",
+	wallpaperSaveOpened = "wallpaperSaveOpened",
+	wallpaperSaveFailed = "wallpaperSaveFailed",
 	wallpaperSolidHint = "wallpaperSolidHint",
 	wallpaperNoneHint = "wallpaperNoneHint",
 	wallpaperErrorUrl = "wallpaperErrorUrl",

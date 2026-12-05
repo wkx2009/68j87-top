@@ -53,4 +53,14 @@ export const th: Translation = {
 	[Key.wallpaperErrorImage]: "โหลดรูปภาพไม่สำเร็จ",
 	[Key.wallpaperErrorTooLarge]: "รูปภาพใหญ่เกินไปแม้บีบอัดแล้ว",
 	[Key.wallpaperErrorNotImage]: "กรุณาเลือกไฟล์รูปภาพ",
+
+	[Key.wallpaperSave]: "บันทึกภาพพื้นหลัง",
+	[Key.wallpaperSaveOpened]: "เปิดในแท็บใหม่แล้ว คลิกขวาเพื่อบันทึก",
+	[Key.wallpaperSaveFailed]: "บันทึกโดยตรงไม่สำเร็จ",
+
+	[Key.themeColorAuto]: "อัตโนมัติ",
+	[Key.themeColorManual]: "กำหนดเอง",
+	[Key.themeColorAutoHint]: "ดึงสีจากภาพพื้นหลังปัจจุบัน",
+
+	[Key.themeColorManualHint]: "ปรับด้วยตนเอง เปลี่ยนภาพพื้นหลังจะไม่เปลี่ยนสีธีม",
 };

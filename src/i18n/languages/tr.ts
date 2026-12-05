@@ -53,4 +53,14 @@ export const tr: Translation = {
 	[Key.wallpaperErrorImage]: "Resim yüklenemedi",
 	[Key.wallpaperErrorTooLarge]: "Resim sıkıştırıldıktan sonra bile çok büyük",
 	[Key.wallpaperErrorNotImage]: "Lütfen bir resim dosyası seçin",
+
+	[Key.wallpaperSave]: "Duvar kağıdını kaydet",
+	[Key.wallpaperSaveOpened]: "Yeni sekmede açıldı, kaydetmek için sağ tıklayın",
+	[Key.wallpaperSaveFailed]: "Doğrudan kaydedilemedi",
+
+	[Key.themeColorAuto]: "Otomatik",
+	[Key.themeColorManual]: "Özel",
+	[Key.themeColorAutoHint]: "Renk geçerli duvar kağıdından alınır",
+
+	[Key.themeColorManualHint]: "Elle ayarlanıyor: duvar kağıdını değiştirmek temayı değiştirmez",
 };
