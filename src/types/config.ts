@@ -1,5 +1,8 @@
 import type { AUTO_MODE, DARK_MODE, LIGHT_MODE } from "@constants/constants";
 
+/** 壁纸模式：二次元 / 微软必应 / 纯色 / 自定义 / 无壁纸 */
+export type WallpaperMode = "anime" | "bing" | "solid" | "custom" | "none";
+
 export type SiteConfig = {
 	title: string;
 	subtitle: string;
@@ -19,6 +22,13 @@ export type SiteConfig = {
 	themeColor: {
 		hue: number;
 		fixed: boolean;
+	};
+	apibanner: {
+		enable: boolean;
+		defaultSrc: string;
+		defaultMode: WallpaperMode;
+		animeApiList: string[];
+		bingApiList: string[];
 	};
 	banner: {
 		enable: boolean;

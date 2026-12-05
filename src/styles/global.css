@@ -12,6 +12,31 @@
 }
 
 /* ========================
+   1.5 壁纸模式的底色
+   （纯色跟随主题色 / 无壁纸跟随黑白明暗）
+======================== */
+@layer base {
+  html[data-wallpaper="solid"] {
+    background-color: var(--page-bg);
+  }
+
+  /* 图片壁纸未加载完成前的底色，避免白屏闪烁 */
+  html[data-wallpaper="anime"],
+  html[data-wallpaper="bing"],
+  html[data-wallpaper="custom"] {
+    background-color: #0f172a;
+  }
+
+  html[data-wallpaper="none"] {
+    background-color: #ffffff;
+  }
+
+  html.dark[data-wallpaper="none"] {
+    background-color: #000000;
+  }
+}
+
+/* ========================
    2. 背景层（唯一背景）
 ======================== */
 @layer components {

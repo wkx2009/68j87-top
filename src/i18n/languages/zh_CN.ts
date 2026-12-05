@@ -35,4 +35,22 @@ export const zh_CN: Translation = {
 	[Key.author]: "作者",
 	[Key.publishedAt]: "发布于",
 	[Key.license]: "许可协议",
+
+	/* Wallpaper */
+	[Key.wallpaper]: "背景壁纸",
+	[Key.wallpaperAnime]: "二次元",
+	[Key.wallpaperBing]: "微软",
+	[Key.wallpaperSolid]: "纯色",
+	[Key.wallpaperCustom]: "自定义",
+	[Key.wallpaperNone]: "无壁纸",
+	[Key.wallpaperCustomUrl]: "粘贴图片链接",
+	[Key.wallpaperUpload]: "上传图片",
+	[Key.wallpaperApply]: "应用",
+	[Key.wallpaperRandom]: "换一张",
+	[Key.wallpaperSolidHint]: "跟随主题色与明暗模式",
+	[Key.wallpaperNoneHint]: "纯黑白，跟随明暗模式",
+	[Key.wallpaperErrorUrl]: "链接格式不对，需以 http(s):// 或 / 开头",
+	[Key.wallpaperErrorImage]: "图片加载失败，换一张试试",
+	[Key.wallpaperErrorTooLarge]: "图片太大，压缩后仍超出存储上限",
+	[Key.wallpaperErrorNotImage]: "请选择图片文件",
 };

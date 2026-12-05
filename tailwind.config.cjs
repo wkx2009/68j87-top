@@ -6,7 +6,14 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Roboto", "sans-serif", ...defaultTheme.fontFamily.sans],
+        // MiSans 自托管（见 src/layouts/Layout.astro 的 import），
+        // 后面是中文系统字体兜底，最后是默认的无衬线栈
+        sans: [
+          '"MiSans Normal"',
+          '"PingFang SC"',
+          '"Microsoft YaHei"',
+          ...defaultTheme.fontFamily.sans,
+        ],
       },
     },
   },

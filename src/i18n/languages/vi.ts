@@ -35,4 +35,22 @@ export const vi: Translation = {
 	[Key.author]: "Tác giả",
 	[Key.publishedAt]: "Đăng vào lúc",
 	[Key.license]: "Giấy phép bản quyền",
+
+	/* Wallpaper */
+	[Key.wallpaper]: "Hình nền",
+	[Key.wallpaperAnime]: "Anime",
+	[Key.wallpaperBing]: "Microsoft",
+	[Key.wallpaperSolid]: "Màu trơn",
+	[Key.wallpaperCustom]: "Tuỳ chỉnh",
+	[Key.wallpaperNone]: "Không có",
+	[Key.wallpaperCustomUrl]: "Dán URL hình ảnh",
+	[Key.wallpaperUpload]: "Tải ảnh lên",
+	[Key.wallpaperApply]: "Áp dụng",
+	[Key.wallpaperRandom]: "Đổi ảnh",
+	[Key.wallpaperSolidHint]: "Theo màu chủ đề và chế độ sáng/tối",
+	[Key.wallpaperNoneHint]: "Chỉ trắng đen, theo chế độ sáng/tối",
+	[Key.wallpaperErrorUrl]: "URL không hợp lệ — phải bắt đầu bằng http(s):// hoặc /",
+	[Key.wallpaperErrorImage]: "Không tải được hình ảnh",
+	[Key.wallpaperErrorTooLarge]: "Hình ảnh quá lớn kể cả sau khi nén",
+	[Key.wallpaperErrorNotImage]: "Vui lòng chọn tệp hình ảnh",
 };

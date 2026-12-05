@@ -35,4 +35,22 @@ export const th: Translation = {
 	[Key.author]: "ผู้เขียน",
 	[Key.publishedAt]: "เผยแพร่เมื่อ",
 	[Key.license]: "สัญญาอนุญาต",
+
+	/* Wallpaper */
+	[Key.wallpaper]: "พื้นหลัง",
+	[Key.wallpaperAnime]: "อนิเมะ",
+	[Key.wallpaperBing]: "ไมโครซอฟต์",
+	[Key.wallpaperSolid]: "สีพื้น",
+	[Key.wallpaperCustom]: "กำหนดเอง",
+	[Key.wallpaperNone]: "ไม่มี",
+	[Key.wallpaperCustomUrl]: "วางลิงก์รูปภาพ",
+	[Key.wallpaperUpload]: "อัปโหลดรูปภาพ",
+	[Key.wallpaperApply]: "นำไปใช้",
+	[Key.wallpaperRandom]: "สุ่มใหม่",
+	[Key.wallpaperSolidHint]: "ตามสีธีมและโหมดสว่าง/มืด",
+	[Key.wallpaperNoneHint]: "ขาวดำล้วน ตามโหมดสว่าง/มืด",
+	[Key.wallpaperErrorUrl]: "ลิงก์ไม่ถูกต้อง ต้องขึ้นต้นด้วย http(s):// หรือ /",
+	[Key.wallpaperErrorImage]: "โหลดรูปภาพไม่สำเร็จ",
+	[Key.wallpaperErrorTooLarge]: "รูปภาพใหญ่เกินไปแม้บีบอัดแล้ว",
+	[Key.wallpaperErrorNotImage]: "กรุณาเลือกไฟล์รูปภาพ",
 };

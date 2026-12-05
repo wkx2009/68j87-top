@@ -35,4 +35,22 @@ export const ja: Translation = {
 	[Key.author]: "作者",
 	[Key.publishedAt]: "公開日",
 	[Key.license]: "ライセンス",
+
+	/* Wallpaper */
+	[Key.wallpaper]: "背景画像",
+	[Key.wallpaperAnime]: "二次元",
+	[Key.wallpaperBing]: "マイクロソフト",
+	[Key.wallpaperSolid]: "単色",
+	[Key.wallpaperCustom]: "カスタム",
+	[Key.wallpaperNone]: "なし",
+	[Key.wallpaperCustomUrl]: "画像 URL を貼り付け",
+	[Key.wallpaperUpload]: "画像をアップロード",
+	[Key.wallpaperApply]: "適用",
+	[Key.wallpaperRandom]: "シャッフル",
+	[Key.wallpaperSolidHint]: "テーマカラーとライト・ダークに追従",
+	[Key.wallpaperNoneHint]: "白黒のみ、ライト・ダークに追従",
+	[Key.wallpaperErrorUrl]: "URL が正しくありません（http(s):// または / で始まる必要があります）",
+	[Key.wallpaperErrorImage]: "画像を読み込めませんでした",
+	[Key.wallpaperErrorTooLarge]: "画像が大きすぎます（圧縮後も上限を超えています）",
+	[Key.wallpaperErrorNotImage]: "画像ファイルを選択してください",
 };

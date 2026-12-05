@@ -23,6 +23,23 @@ enum I18nKey {
 
 	themeColor = "themeColor",
 
+	wallpaper = "wallpaper",
+	wallpaperAnime = "wallpaperAnime",
+	wallpaperBing = "wallpaperBing",
+	wallpaperSolid = "wallpaperSolid",
+	wallpaperCustom = "wallpaperCustom",
+	wallpaperNone = "wallpaperNone",
+	wallpaperCustomUrl = "wallpaperCustomUrl",
+	wallpaperUpload = "wallpaperUpload",
+	wallpaperApply = "wallpaperApply",
+	wallpaperRandom = "wallpaperRandom",
+	wallpaperSolidHint = "wallpaperSolidHint",
+	wallpaperNoneHint = "wallpaperNoneHint",
+	wallpaperErrorUrl = "wallpaperErrorUrl",
+	wallpaperErrorImage = "wallpaperErrorImage",
+	wallpaperErrorTooLarge = "wallpaperErrorTooLarge",
+	wallpaperErrorNotImage = "wallpaperErrorNotImage",
+
 	lightMode = "lightMode",
 	darkMode = "darkMode",
 	systemMode = "systemMode",

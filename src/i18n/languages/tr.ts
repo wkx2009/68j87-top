@@ -35,4 +35,22 @@ export const tr: Translation = {
 	[Key.author]: "Yazar",
 	[Key.publishedAt]: "Yayınlanma:",
 	[Key.license]: "Lisans",
+
+	/* Wallpaper */
+	[Key.wallpaper]: "Duvar kağıdı",
+	[Key.wallpaperAnime]: "Anime",
+	[Key.wallpaperBing]: "Microsoft",
+	[Key.wallpaperSolid]: "Düz renk",
+	[Key.wallpaperCustom]: "Özel",
+	[Key.wallpaperNone]: "Yok",
+	[Key.wallpaperCustomUrl]: "Resim URL'si yapıştır",
+	[Key.wallpaperUpload]: "Resim yükle",
+	[Key.wallpaperApply]: "Uygula",
+	[Key.wallpaperRandom]: "Karıştır",
+	[Key.wallpaperSolidHint]: "Tema rengini ve açık/koyu modu izler",
+	[Key.wallpaperNoneHint]: "Sadece siyah beyaz, açık/koyu modu izler",
+	[Key.wallpaperErrorUrl]: "Geçersiz URL — http(s):// veya / ile başlamalı",
+	[Key.wallpaperErrorImage]: "Resim yüklenemedi",
+	[Key.wallpaperErrorTooLarge]: "Resim sıkıştırıldıktan sonra bile çok büyük",
+	[Key.wallpaperErrorNotImage]: "Lütfen bir resim dosyası seçin",
 };

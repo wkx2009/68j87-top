@@ -29,9 +29,14 @@ export const siteConfig: SiteConfig = {
 	apibanner: {
 		enable: true,
 		defaultSrc: "/images/default-banner.webp",
-		apiList: [
-			"https://api.yppp.net/api.php",
-			"https://bing.img.run/rand.php"
+		// 首次访问（本地无记录）时使用的壁纸模式：anime / bing / solid / custom / none
+		defaultMode: "anime",
+		// 二次元壁纸 API（按顺序尝试，全部失败回退 defaultSrc）
+		animeApiList: ["https://api.yppp.net/api.php"],
+		// 微软必应壁纸 API（按顺序尝试，全部失败回退 defaultSrc）
+		bingApiList: [
+			"https://api.xsot.cn/bing?jump=true",
+			"https://bing.img.run/rand.php",
 		],
 	},
 	toc: {

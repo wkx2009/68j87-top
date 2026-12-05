@@ -35,4 +35,22 @@ export const es: Translation = {
 	[Key.author]: "Autor",
 	[Key.publishedAt]: "Publicado el",
 	[Key.license]: "Licencia",
+
+	/* Wallpaper */
+	[Key.wallpaper]: "Fondo",
+	[Key.wallpaperAnime]: "Anime",
+	[Key.wallpaperBing]: "Microsoft",
+	[Key.wallpaperSolid]: "Color sólido",
+	[Key.wallpaperCustom]: "Personalizado",
+	[Key.wallpaperNone]: "Ninguno",
+	[Key.wallpaperCustomUrl]: "Pega una URL de imagen",
+	[Key.wallpaperUpload]: "Subir imagen",
+	[Key.wallpaperApply]: "Aplicar",
+	[Key.wallpaperRandom]: "Aleatorio",
+	[Key.wallpaperSolidHint]: "Sigue el color del tema y el modo claro/oscuro",
+	[Key.wallpaperNoneHint]: "Solo blanco y negro, sigue el modo claro/oscuro",
+	[Key.wallpaperErrorUrl]: "URL no válida: debe empezar por http(s):// o /",
+	[Key.wallpaperErrorImage]: "No se pudo cargar la imagen",
+	[Key.wallpaperErrorTooLarge]: "La imagen es demasiado grande incluso comprimida",
+	[Key.wallpaperErrorNotImage]: "Elige un archivo de imagen",
 };

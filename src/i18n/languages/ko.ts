@@ -35,4 +35,22 @@ export const ko: Translation = {
 	[Key.author]: "저자",
 	[Key.publishedAt]: "게시일",
 	[Key.license]: "라이선스",
+
+	/* Wallpaper */
+	[Key.wallpaper]: "배경 이미지",
+	[Key.wallpaperAnime]: "애니메이션",
+	[Key.wallpaperBing]: "마이크로소프트",
+	[Key.wallpaperSolid]: "단색",
+	[Key.wallpaperCustom]: "사용자 지정",
+	[Key.wallpaperNone]: "없음",
+	[Key.wallpaperCustomUrl]: "이미지 URL 붙여넣기",
+	[Key.wallpaperUpload]: "이미지 업로드",
+	[Key.wallpaperApply]: "적용",
+	[Key.wallpaperRandom]: "새로 고침",
+	[Key.wallpaperSolidHint]: "테마 색상과 라이트·다크 모드를 따릅니다",
+	[Key.wallpaperNoneHint]: "흑백만, 라이트·다크 모드를 따릅니다",
+	[Key.wallpaperErrorUrl]: "잘못된 URL입니다 (http(s):// 또는 / 로 시작해야 합니다)",
+	[Key.wallpaperErrorImage]: "이미지를 불러오지 못했습니다",
+	[Key.wallpaperErrorTooLarge]: "이미지가 너무 큽니다 (압축 후에도 한도를 초과)",
+	[Key.wallpaperErrorNotImage]: "이미지 파일을 선택하세요",
 };

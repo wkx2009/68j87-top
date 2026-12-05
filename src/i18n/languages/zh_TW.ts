@@ -35,4 +35,22 @@ export const zh_TW: Translation = {
 	[Key.author]: "作者",
 	[Key.publishedAt]: "發佈於",
 	[Key.license]: "許可協議",
+
+	/* Wallpaper */
+	[Key.wallpaper]: "背景壁紙",
+	[Key.wallpaperAnime]: "二次元",
+	[Key.wallpaperBing]: "微軟",
+	[Key.wallpaperSolid]: "純色",
+	[Key.wallpaperCustom]: "自訂",
+	[Key.wallpaperNone]: "無壁紙",
+	[Key.wallpaperCustomUrl]: "貼上圖片連結",
+	[Key.wallpaperUpload]: "上傳圖片",
+	[Key.wallpaperApply]: "套用",
+	[Key.wallpaperRandom]: "換一張",
+	[Key.wallpaperSolidHint]: "跟隨主題色與明暗模式",
+	[Key.wallpaperNoneHint]: "純黑白，跟隨明暗模式",
+	[Key.wallpaperErrorUrl]: "連結格式不對，需以 http(s):// 或 / 開頭",
+	[Key.wallpaperErrorImage]: "圖片載入失敗，換一張試試",
+	[Key.wallpaperErrorTooLarge]: "圖片太大，壓縮後仍超出儲存上限",
+	[Key.wallpaperErrorNotImage]: "請選擇圖片檔案",
 };

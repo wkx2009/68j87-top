@@ -1,5 +1,8 @@
 ---
 import "../styles/global.css";
+// MiSans 自托管：只引入 400 字重（包内按 unicode-range 切成 190 个分片，
+// 浏览器只下载页面实际用到的那几片）。粗体由浏览器合成，避免再多引 6 MB。
+import "misans-webfont/misans/misans-normal/result.css";
 import Footer from  "@components/Footer.astro";
 import ConfigCarrier from "@components/ConfigCarrier.astro";
 import { profileConfig, siteConfig } from "@/config";
@@ -66,7 +69,7 @@ const bannerOffset =
 <html lang={siteLang} class="bg-[var(--page-bg)] transition text-[14px] md:text-[16px]">
 	<head>
 
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/misans/misans-webfont/misans-style.css">
+		<!-- 字体：MiSans 已通过 npm 包自托管（见文件顶部 import），不再依赖任何第三方 CDN -->
 
 		<title>{pageTitle}</title>
 
@@ -109,6 +112,19 @@ const bannerOffset =
 			'page-width': `${PAGE_WIDTH}rem`,
 		}}></style>
 
+		<!-- 首帧就把壁纸模式挂到 <html> 上，纯色 / 无壁纸由 CSS 直接上色，避免刷新闪白 -->
+		<script is:inline define:vars={{ defaultWallpaperMode: siteConfig.apibanner.defaultMode }}>
+			(function () {
+				var mode = "anime";
+				try {
+					mode = localStorage.getItem("wallpaper-mode") || defaultWallpaperMode;
+				} catch (e) {
+					mode = defaultWallpaperMode;
+				}
+				document.documentElement.dataset.wallpaper = mode;
+			})();
+		</script>
+
 		<slot name="head"></slot>
 
 	</head>
@@ -123,58 +139,12 @@ const bannerOffset =
     <slot />
   </main>
     
-    <script is:inline define:vars={{
-  apiEnable: siteConfig.apibanner.enable,
-  apiList: siteConfig.apibanner.apiList,
-  defaultSrc: siteConfig.apibanner.defaultSrc
-}}>
-(function () {
-  const bg = document.getElementById("page-background");
+    <!-- 壁纸应用逻辑统一收在 wallpaper-utils 里，面板切换时复用同一份实现 -->
+    <script>
+      import { applyWallpaper } from "@utils/wallpaper-utils";
 
-  if (!bg) return;
-
-  // 初始颜色（防白屏）
-  bg.style.backgroundColor = "#0f172a";
-
-  // ❌ 禁用 API → 直接用本地
-  if (!apiEnable || !apiList.length) {
-    bg.style.backgroundImage = `url('${defaultSrc}')`;
-    applyStyle();
-    return;
-  }
-
-  let index = 0;
-
-  function applyStyle() {
-    bg.style.backgroundSize = "cover";
-    bg.style.backgroundPosition = "center";
-    bg.style.backgroundAttachment = "fixed";
-  }
-
-  function tryNext() {
-    if (index >= apiList.length) {
-      // 全部失败 → 用默认图
-      bg.style.backgroundImage = `url('${defaultSrc}')`;
-      applyStyle();
-      return;
-    }
-
-    const api = apiList[index++];
-    const img = new Image();
-
-    img.onload = () => {
-      bg.style.backgroundImage = `url('${api}')`;
-      applyStyle();
-    };
-
-    img.onerror = tryNext;
-
-    img.src = api;
-  }
-
-  tryNext();
-})();
-</script>
+      applyWallpaper();
+    </script>
 
   <!-- 页脚放在内容层上，z-index 10 -->
   <!--<Footer class="relative z-10"/> -->

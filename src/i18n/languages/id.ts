@@ -35,4 +35,22 @@ export const id: Translation = {
 	[Key.author]: "Penulis",
 	[Key.publishedAt]: "Diterbitkan pada",
 	[Key.license]: "Lisensi",
+
+	/* Wallpaper */
+	[Key.wallpaper]: "Wallpaper",
+	[Key.wallpaperAnime]: "Anime",
+	[Key.wallpaperBing]: "Microsoft",
+	[Key.wallpaperSolid]: "Warna solid",
+	[Key.wallpaperCustom]: "Khusus",
+	[Key.wallpaperNone]: "Tanpa",
+	[Key.wallpaperCustomUrl]: "Tempel URL gambar",
+	[Key.wallpaperUpload]: "Unggah gambar",
+	[Key.wallpaperApply]: "Terapkan",
+	[Key.wallpaperRandom]: "Acak",
+	[Key.wallpaperSolidHint]: "Mengikuti warna tema dan mode terang/gelap",
+	[Key.wallpaperNoneHint]: "Hitam putih saja, mengikuti mode terang/gelap",
+	[Key.wallpaperErrorUrl]: "URL tidak valid — harus diawali http(s):// atau /",
+	[Key.wallpaperErrorImage]: "Gagal memuat gambar",
+	[Key.wallpaperErrorTooLarge]: "Gambar terlalu besar meski sudah dikompres",
+	[Key.wallpaperErrorNotImage]: "Pilih berkas gambar",
 };
