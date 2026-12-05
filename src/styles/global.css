@@ -74,5 +74,21 @@
   #navbar-wrapper {
     background: transparent;
   }
+
+  /*
+    导航栏刻意不使用 backdrop-filter：
+    blur 采样会越过元素边界（这里正好是屏幕顶部的固定背景图 + 圆角），
+    边缘被钳制后提亮成一条白边；hover 触发重绘时最明显。
+    改用略高不透明度的纯色，观感几乎一致，但不会再有接缝。
+  */
+  #navbar .card-base {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(255, 255, 255, 0.84) !important;
+  }
+
+  .dark #navbar .card-base {
+    background-color: rgba(28, 28, 28, 0.8) !important;
+  }
 }
 }
