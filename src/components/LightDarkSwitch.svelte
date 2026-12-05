@@ -11,6 +11,11 @@ import {
 import { onMount } from "svelte";
 import type { LIGHT_DARK_MODE } from "@/types/config.ts";
 
+// 显式声明空 props：否则 Astro 推导成 Record<string, never>，
+// <LightDarkSwitch client:only="svelte" /> 会在 astro check 里报类型错误。
+interface Props {}
+const _props: Props = $props();
+
 const seq: LIGHT_DARK_MODE[] = [LIGHT_MODE, DARK_MODE, AUTO_MODE];
 let mode: LIGHT_DARK_MODE = $state(AUTO_MODE);
 

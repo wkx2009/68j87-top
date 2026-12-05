@@ -15,6 +15,11 @@ import {
 } from "@utils/wallpaper-utils";
 import { onMount } from "svelte";
 
+// 显式声明空 props：否则 Astro 会把组件类型推导成 Record<string, never>，
+// 导致 <DisplaySettings client:only="svelte" /> 在 astro check 里报类型错误。
+interface Props {}
+const _props: Props = $props();
+
 let hue = $state(getHue());
 const defaultHue = getDefaultHue();
 
