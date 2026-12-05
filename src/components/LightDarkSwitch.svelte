@@ -11,9 +11,10 @@ import {
 import { onMount } from "svelte";
 import type { LIGHT_DARK_MODE } from "@/types/config.ts";
 
-// 显式声明空 props：否则 Astro 推导成 Record<string, never>，
-// <LightDarkSwitch client:only="svelte" /> 会在 astro check 里报类型错误。
-interface Props {}
+// 显式声明一个「不含索引签名」的空 props 类型。
+// 若让 Astro 自行推导，会得到 Record<string, never>（带索引签名），
+// 从而把 client:only 这类指令也拒绝掉，导致 astro check 报类型错误。
+type Props = { [key: string]: never } | object;
 const _props: Props = $props();
 
 const seq: LIGHT_DARK_MODE[] = [LIGHT_MODE, DARK_MODE, AUTO_MODE];
