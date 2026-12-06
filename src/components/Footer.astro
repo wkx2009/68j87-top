@@ -6,8 +6,10 @@ const currentYear = new Date().getFullYear(); // 当前年份
 ---
 
 <footer class="w-full pt-6 pb-6 mt-10">
-  <!-- 内层容器：限制宽度并水平居中 -->
-  <div class="max-w-[var(--page-width)] mx-auto px-4">
+  <!-- 内层容器：限制宽度并水平居中。
+       左右留白必须与内容区（MainGridLayout 的 px-0 md:px-4）保持一致，
+       否则手机上页脚会比上面的内容窄一圈。 -->
+  <div class="max-w-[var(--page-width)] mx-auto px-0 md:px-4">
     <!-- 用卡片承载，保证文字在任何壁纸上都有足够对比度 -->
     <div class="card-base px-6 py-4">
       <!--
